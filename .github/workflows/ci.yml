@@ -21,8 +21,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
-      - run: ruff check sinta_mcp_server tests
-      - run: mypy --ignore-missing-imports sinta_mcp_server
+      - run: ruff check sinta_mcp_server tests scripts
+      - run: mypy --strict --ignore-missing-imports sinta_mcp_server
       - run: pytest -q
 
   build:

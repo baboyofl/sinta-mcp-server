@@ -38,6 +38,17 @@ pip install -e .
 python3 -m sinta_mcp_server
 ```
 
+### Tes
+```bash
+pip install -e ".[dev]"
+ruff check sinta_mcp_server tests scripts
+mypy --strict --ignore-missing-imports sinta_mcp_server
+pytest            # tanpa jaringan
+pytest -m live    # canary ke SINTA asli (butuh akses)
+```
+Parser berada di `sinta_mcp_server/parsers/` (murni, tanpa I/O) dan diuji dengan fixture di `tests/fixtures/`.
+Untuk merekam HTML asli dan memverifikasi selector, ikuti [`docs/SUMBER-DATA.md`](docs/SUMBER-DATA.md).
+
 ### Pedoman
 - Ikuti struktur kode yang sudah ada
 - Gunakan type hints Python

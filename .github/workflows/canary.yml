@@ -1,0 +1,38 @@
+name: Canary SINTA
+
+# Mengecek mingguan bahwa parser masih cocok dengan situs SINTA asli.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - id: live
+        run: pytest -m live -q -p no:cacheprovider
+        continue-on-error: true
+      - name: Buka issue bila gagal
+        if: steps.live.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create sinta-berubah --color B60205 --description "Parser tidak cocok dengan SINTA" 2>/dev/null || true
+          open=$(gh issue list --label sinta-berubah --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh issue create --label sinta-berubah \
+              --title "Canary gagal: struktur SINTA kemungkinan berubah" \
+              --body "Canary mingguan gagal. Lihat log: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"$'\n\n'"Langkah: rekam ulang fixture dengan scripts/record_fixtures.py dan perbarui parser."
+          fi
+      - if: steps.live.outcome == 'failure'
+        run: exit 1
