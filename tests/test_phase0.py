@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import httpx
 import pytest
@@ -14,12 +15,12 @@ from sinta_mcp_server.server import BASE, main, mcp, resolve_sinta_url
 
 def test_main_importable_and_module_entry():
     assert callable(main)
-    out = subprocess.run([sys.executable, "-c", "import sinta_mcp_server.__main__"], capture_output=True, timeout=20)
+    out = subprocess.run([sys.executable, "-c", "import sinta_mcp_server.__main__"], check=False, capture_output=True, timeout=20)
     assert out.returncode == 0, out.stderr
 
 
 def test_version_consistent():
-    server_json = json.load(open("server.json"))
+    server_json = json.loads(Path("server.json").read_text())
     assert server_json["version"] == __version__
     assert server_json["packages"][0]["version"] == __version__
 
