@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sinta-mcp-server"
-version = "0.1.1"
+dynamic = ["version"]
 description = "MCP server untuk mengakses data SINTA (Science and Technology Index) Indonesia"
 readme = "README.md"
 license = {text = "MIT"}
@@ -13,12 +13,27 @@ authors = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "fastmcp>=3.0.0",
+    "fastmcp>=3.0.0,<5",
     "httpx>=0.27.0",
     "beautifulsoup4>=4.12.0",
     "lxml>=5.0.0",
 ]
 keywords = ["sinta", "mcp", "indonesia", "dosen", "kemdiktisaintek"]
 
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff", "mypy"]
+
+[project.scripts]
+sinta-mcp-server = "sinta_mcp_server.server:main"
+
 [project.urls]
-Home = "https://github.com/fuadalfajri/sinta-mcp-server"
+Home = "https://github.com/lightnet19/sinta-mcp-server"
+Repository = "https://github.com/lightnet19/sinta-mcp-server"
+Issues = "https://github.com/lightnet19/sinta-mcp-server/issues"
+
+[tool.hatch.version]
+path = "sinta_mcp_server/__init__.py"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
