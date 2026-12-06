@@ -2,6 +2,18 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan [SemVer](https://semver.org/lang/id/).
 
+## [Unreleased]
+### Diubah
+- Kode dipecah: `config`, `errors`, `urlguard`, `http`, `parsers/`, `tools/`. Parser murni (tanpa I/O).
+- Lapisan HTTP bersama: satu klien, retry dengan backoff eksponensial + jitter (hormati `Retry-After`), jeda antar-permintaan, batas paralel, cache TTL memori, batas ukuran respons, `lxml` sebagai parser HTML.
+- Output tool kini memuat `status` (`ok` / `tidak_ada_hasil_dikenali`) dan `catatan`; skor profil dosen dipindah ke objek `skor` agar label tidak menimpa kunci lain.
+- Validasi input: panjang query, akreditasi `S1`–`S6`, rentang tahun; `parameter_dikirim` ditampilkan.
+- Script/skrip `scripts/record_fixtures.py`, workflow `canary.yml`, `mypy --strict` di CI.
+### Dihapus
+- *Fallback* heuristik yang mengembalikan potongan teks halaman acak sebagai hasil (T-03).
+### Catatan
+- Selector parser **belum terverifikasi** terhadap SINTA asli; lihat `docs/SUMBER-DATA.md`.
+
 ## [0.1.2] - 2026-12-06
 ### Diperbaiki
 - Entry point `python -m sinta_mcp_server` gagal dengan `ImportError` (fungsi `main` tidak ada). Rilis 0.1.1 terdampak.

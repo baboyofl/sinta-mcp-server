@@ -81,6 +81,24 @@ Alternatif tanpa `uv` (gunakan path absolut interpreter tempat paket dipasang):
 - **Versi 0.1.1:** entry point rusak (`ImportError`). Perbarui ke ≥ 0.1.2.
 - **Hasil kosong atau error 4xx/5xx:** SINTA dapat berubah struktur atau membatasi permintaan; server melaporkannya sebagai error tool.
 
+### Konfigurasi (opsional)
+
+| Variabel | Default | Fungsi |
+|---|---|---|
+| `SINTA_MCP_MIN_INTERVAL` | `1.0` | Jeda minimal antar-permintaan ke SINTA (detik) |
+| `SINTA_MCP_CACHE_TTL` | `3600` | Umur cache memori (detik); `0` menonaktifkan |
+| `SINTA_MCP_RETRIES` | `3` | Percobaan ulang untuk 429/5xx/gangguan koneksi |
+| `SINTA_MCP_TIMEOUT` | `30` | Timeout per permintaan (detik) |
+| `SINTA_MCP_CONCURRENCY` | `2` | Permintaan paralel maksimum |
+| `SINTA_MCP_BASE_URL` | `https://sinta.kemdiktisaintek.go.id` | Ubah bila domain SINTA pindah (wajib `https`) |
+
+### Status hasil
+
+Setiap tool mengembalikan `status`: `ok`, atau `tidak_ada_hasil_dikenali` bila tidak ada elemen yang dikenali
+(tidak ada kecocokan **atau** struktur SINTA berubah). Server tidak lagi menebak teks halaman sebagai hasil.
+Selector parser belum diverifikasi terhadap SINTA asli (lihat [`docs/SUMBER-DATA.md`](docs/SUMBER-DATA.md)), sehingga
+verifikasi manual tetap diperlukan untuk keperluan resmi (BKD, akreditasi).
+
 ### Keamanan
 
 Tool detail hanya menerima path relatif (`/authors/...`) atau URL `https://sinta.kemdiktisaintek.go.id`. Host lain, termasuk lewat redirect, ditolak.
