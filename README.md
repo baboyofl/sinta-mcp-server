@@ -43,6 +43,8 @@ sinta_search_artikel(query="metakognisi pendidikan dasar")
 
 ```bash
 pip install sinta-mcp-server
+# atau jalankan tanpa memasang permanen:
+uvx sinta-mcp-server
 ```
 
 ## ⚙️ Konfigurasi MCP
@@ -53,12 +55,35 @@ Tambahkan ke config MCP client Anda (Claude Desktop, Hermes, dll):
 {
   "mcpServers": {
     "sinta": {
-      "command": "python3",
+      "command": "uvx",
+      "args": ["sinta-mcp-server"]
+    }
+  }
+}
+```
+
+Alternatif tanpa `uv` (gunakan path absolut interpreter tempat paket dipasang):
+
+```json
+{
+  "mcpServers": {
+    "sinta": {
+      "command": "/path/ke/python",
       "args": ["-m", "sinta_mcp_server"]
     }
   }
 }
 ```
+
+### Troubleshooting
+
+- **`spawn python3 ENOENT` / `ModuleNotFoundError`:** `python3` di PATH klien MCP bukan interpreter tempat paket dipasang. Pakai `uvx` atau path absolut.
+- **Versi 0.1.1:** entry point rusak (`ImportError`). Perbarui ke ≥ 0.1.2.
+- **Hasil kosong atau error 4xx/5xx:** SINTA dapat berubah struktur atau membatasi permintaan; server melaporkannya sebagai error tool.
+
+### Keamanan
+
+Tool detail hanya menerima path relatif (`/authors/...`) atau URL `https://sinta.kemdiktisaintek.go.id`. Host lain, termasuk lewat redirect, ditolak.
 
 ## 🏗️ Arsitektur
 
